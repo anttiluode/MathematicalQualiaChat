@@ -1,4 +1,52 @@
-# MathematicalQualiaChat — the silent rotation experiment
+# MathematicalQualiaChat — Things stay put. Mental operations turn.
+
+**2026-12-05 • A new research direction: the geometry of mental operations in a frozen pretrained language model.**
+
+> Are representations of what we think about more geometrically stable across the workspace than representations of what we do with them?
+
+| Relatively stationary | More strongly turning |
+|---|---|
+| Bird, earth, device, king | How, why, what, can |
+| Butter, color, story | Calculate, analyze, decide, understand |
+
+These are illustrative examples from the companion [MathematicalQualiaClaude workspace run](https://github.com/anttiluode/MathematicalQualiaClaude/tree/main/results_ws), not a claim that individual words are executable instructions.
+
+## First quantitative evidence (Qwen3-1.7B)
+
+Claude's follow-up evaluated 4,026 token directions using a 128-dimensional fit within the workspace (bands 10–12, 17–19, 24–26), with contrasts specified before the follow-up run. The measured quantity is **lap turn**: the angular discrepancy after independently aligning three layer bands around a closed geometric path. This is a static geometric statistic, not temporal rotation or a cortical wave.
+
+| Contrast | Trained AUC | Random-init AUC | Adjusted difference (SD) |
+|---|---:|---:|---:|
+| Mental verbs vs physical verbs (primary) | **0.72** | 0.41 | +0.86 |
+| Mental nouns vs concrete nouns | 0.78 | 0.60 | +0.64 |
+| Mental nouns vs abstract nouns | 0.81 | 0.47 | +0.76 |
+| Question/logic words vs plain function words | 0.91 | 0.38 | +1.79 |
+| Modals vs plain function words | 0.89 | 0.58 | +1.18 |
+
+AUC is the probability that an item from the operation category has a higher lap-turn score than one from the comparison category. All five raw contrasts survived Holm correction; the primary contrast had corrected p = 0.0006 and a bootstrap interval [+0.46,+1.28] SD after adjustment for log token ID (a **proxy**, not a direct measurement of corpus frequency) and unembedding norm. The same-architecture random-initialization control did not reproduce the pattern. These are companion-project results, not a separate replication by this repository. See the [full numerical summary](https://github.com/anttiluode/MathematicalQualiaClaude/blob/main/results_ws/ops_summary.txt) and [analysis code](https://github.com/anttiluode/MathematicalQualiaClaude/blob/main/operations.py).
+
+### Why this is interesting
+
+- The primary contrast compares verbs to verbs; simple noun/verb grammatical class does not explain it.
+- Mental nouns also exceed non-mental abstract nouns, although abstractness and other lexical features are not fully controlled.
+- Plain function words can drift considerably across layers without accumulating a large lap turn. Nontransitivity of the fitted alignment maps is distinct from overall representational change.
+- The exploratory distinction within mental verbs (calculate/solve/analyze vs believe/remember/intend) suggests active operations rather than all mental vocabulary. This finer distinction is post hoc and requires a new held-out test.
+
+The effect is promising, not established as a general law. One trained model, one random initialization, context averaging, selected token lists, frequency proxies, and the dimensionality and band choice remain limitations. A different model family is being tested; no result is claimed yet. Different significance levels in trained and random models are not themselves a formal test of a training-by-category interaction.
+
+## From readable labels to causal functions
+
+Prior work establishes that attention heads can transmit representations of functions ([Todd et al., Function Vectors in Large Language Models, ICLR 2024](https://arxiv.org/abs/2310.15213)) and that head-level transformations can predict different regions of human language-network activity ([Kumar et al., Nature Communications 2024](https://doi.org/10.1038/s41467-024-49173-5)). The new question here is whether **depth-dependent geometric nonclosure is specifically related to mental operations**, and whether those directions are causal rather than merely diagnostic.
+
+A J-lens token direction is an averaged sensitivity of output to hidden activation. It is not itself proof that a word is an active thought or a function pointer. The causal target is an operation that generalizes across objects, wordings, languages and ultimately inputs without linguistic labels.
+
+Next: replicate the geometric contrast in another model family; use matched lexical controls and independent contexts; then locate heads/MLPs that mediate actual operations, and test steering and ablation against norm-matched controls on held-out tasks. Distinguish changed output wording from changed computation. No rotation, recurrence, biological equivalence or subjective experience is required to make this test worthwhile.
+
+## How we got here — the original silent rotation experiment
+
+The original hypothesis was that the independently fitted J-space holonomy would predict spontaneous recurrent dynamics. It failed in both implementations: our direct hidden-state loop was strongly damped and better predicted by identity; Claude's soft-token loop entered a period-three lexical cycle that did not follow the holonomy. The reflection in the full-band fit conferred negligible benefit and is not a biological mirror. Geometry remains useful, but the static map is not a temporal process.
+
+Our real Qwen runs are preserved: [quick.json](results/quick.json) and [first.json](results/first.json). Full run: native replay parity was exact; held-out edge cosines 0.872 / 0.921 / 0.778; largest proper fitted angle 76.9°, largest primary measured local recurrent angle 2.6°; all three projected spectra were damped (radius 0.75–0.81). Identity outperformed the holonomy for the damped dynamics. These experiments remain accessible below.
 
 **2026-12-05 / Chat branch.** A frozen, real Qwen3-1.7B, not a toy association network, not a chatbot prompting itself. Does the geometry of its conceptual representations predict the dynamics that appear when we close a hidden-state feedback loop?
 
@@ -43,10 +91,10 @@ Inspired by Gurnee et al., [Verbalizable Representations Form a Global Workspace
 
 A rigid orthogonal rotation preserves norm; adding gain alters radius. But alignment quality measured in percentages is not a gain, and tied embedding weights alone do not prove reversed dynamics. H is an empirical predictor, not the recurrent map. A real rotating eigenmode also isn't a cortical spiral: the latter requires phase delays along an independently justified topology and causal interruption of the circuit.
 
-## Next stage, only if the first gives evidence
+## Original proposed dynamical follow-up (separate hypothesis)
 
 Map J-space broadcast heads using per-layer lens directions and effective OV weights, measure head-specific ablation versus matched controls, add separately persistent S/W/M states and inspect ordered phase transfer. Control for reentry adapter, anchor, RMS and interpolation (including `--alpha 1`, `--no-rms` and other `--bands`). Then test memory recovery and useful delayed action; do not interpret oscillation alone as reasoning or qualia.
 
 ## Verification
 
-NumPy unit tests and Python syntax/CLI checks passed locally; real weights/CUDA and Transformers runtime were unavailable in the build environment. The native replay parity check runs before every recurrent experiment. No measured pretrained results are included.
+NumPy unit tests and Python syntax/CLI checks passed in the build environment. Antti subsequently ran both the quick and full experiments on his RTX 3060 with real pretrained weights; the JSON records above contain the measured results.
