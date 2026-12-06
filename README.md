@@ -1,6 +1,6 @@
-# MathematicalQualiaChat — Things stay put. Mental operations turn.
+# MathematicalQualiaChat — Things stay put in the middle (context-dependent)
 
-**2026-12-05 • A new research direction: the geometry of mental operations in a frozen pretrained language model.**
+**2026-12-06 • P7 update: the noun contrast survives across three model families with concrete contexts, but only two of three with abstract contexts. The operation-verb contrast is not general. No causal mechanism established.**
 
 > Are representations of what we think about more geometrically stable across the workspace than representations of what we do with them?
 
@@ -9,9 +9,37 @@
 | Bird, earth, device, king | How, why, what, can |
 | Butter, color, story | Calculate, analyze, decide, understand |
 
-These are illustrative examples from the companion [MathematicalQualiaClaude workspace run](https://github.com/anttiluode/MathematicalQualiaClaude/tree/main/results_ws), not a claim that individual words are executable instructions.
+These are illustrative Qwen-specific examples from the companion [MathematicalQualiaClaude workspace run](https://github.com/anttiluode/MathematicalQualiaClaude/tree/main/results_ws), not a claim that individual words are executable instructions.
 
-## First quantitative evidence (Qwen3-1.7B)
+## Current evidence: context-sensitive noun geometry (P1–P7)
+
+The companion [MathematicalQualiaClaude study](https://github.com/anttiluode/MathematicalQualiaClaude) now includes Qwen3-1.7B, SmolLM2-1.7B and OLMo-2-1B under both concrete-scene and abstract (law, logic, mathematics, ethics) J-lens calibration contexts. These are companion-project measurements, not independent replications by MathematicalQualiaChat.
+
+**Mental nouns vs concrete nouns, median AUC over loops starting at 35–60% relative depth** (AUC 0.50 = chance ranking):
+
+| Model | Concrete contexts | Abstract contexts | Abstract-context verdict |
+|---|---:|---:|---|
+| Qwen3-1.7B (P6) | 0.67 | 0.64 | Pass |
+| SmolLM2-1.7B (P7) | 0.85 | 0.66 | Pass |
+| OLMo-2-1B (P7) | 0.65 | 0.48 | **Fail** |
+| Qwen random weights | 0.50 | Not tested | Flat on concrete contexts |
+
+P7 required both additional families to exceed 0.62; a score below 0.55 was a failure. **P7 fails as written.** The OLMo point at 56% depth (0.78 → 0.67) was noticed after the failure, so it is exploratory and does not rescue the pre-registered window. Peak mid-depth concrete-context AUCs (0.74 / 0.89 / 0.78) are a different statistic from the window medians above.
+
+![Three families, two context sets](https://raw.githubusercontent.com/anttiluode/MathematicalQualiaClaude/main/depth_profile_contexts3.png)
+
+- The middle noun contrast is robust to this particular context swap in Qwen and SmolLM2, not OLMo. The measurement depends on the context distribution used to construct the lens.
+- The late reversal disappears under abstract contexts in both Qwen and SmolLM2. It is not a universal property of output preparation.
+- Mental vs physical verbs under abstract contexts: 0.60 / 0.48 / 0.50 respectively; question words vs plain function words: 0.72 / 0.41 / 0.30. Neither is established across families. OLMo also failed the earlier pre-registered mental-verb test P4.
+- Abstract contexts produce the opposite noun ordering early in all three models, further demonstrating context dependence.
+
+**Standing claim:** concrete noun directions exhibit lower lap turn than mental noun directions in the middle workspace in three models with concrete-scene calibration, and two models with abstract calibration. This is a statistical property of the measured, context-averaged J-space, not yet a demonstrated context-independent property of the weights or a causal operation.
+
+The [video](https://www.youtube.com/watch?v=jZGcVri_C0I) summarizes the December 5 evidence; its two-context claim should be read in light of the subsequent P7 failure.
+
+**Next geometry test (proposed, not run):** construct lenses from a fixed, diverse corpus of several hundred passages with independent stratified context subsets. Keep the vocabulary, fitting dimension, depth window and pass criteria fixed before examining results. Compare corpus subsets, convergence with context count, and per-context or split-half stability; report failures for every model. A broad average can support robustness under that sampling distribution, not literal independence from all contexts. The causal WHAT × HOW experiment remains a separate question.
+
+## First quantitative evidence (Qwen3-1.7B, historical)
 
 Claude's follow-up evaluated 4,026 token directions using a 128-dimensional fit within the workspace (bands 10–12, 17–19, 24–26), with contrasts specified before the follow-up run. The measured quantity is **lap turn**: the angular discrepancy after independently aligning three layer bands around a closed geometric path. This is a static geometric statistic, not temporal rotation or a cortical wave.
 
@@ -32,7 +60,7 @@ AUC is the probability that an item from the operation category has a higher lap
 - Plain function words can drift considerably across layers without accumulating a large lap turn. Nontransitivity of the fitted alignment maps is distinct from overall representational change.
 - The exploratory distinction within mental verbs (calculate/solve/analyze vs believe/remember/intend) suggests active operations rather than all mental vocabulary. This finer distinction is post hoc and requires a new held-out test.
 
-The effect is promising, not established as a general law. One trained model, one random initialization, context averaging, selected token lists, frequency proxies, and the dimensionality and band choice remain limitations. A different model family is being tested; no result is claimed yet. Different significance levels in trained and random models are not themselves a formal test of a training-by-category interaction.
+These initial Qwen-specific effects are promising, not a general law. Subsequent family and context tests are summarized above; the original operation contrast did not generalize. One random initialization, context averaging, selected token lists, frequency proxies, and dimensionality and band choice remain limitations. Different significance levels in trained and random models are not themselves a formal test of a training-by-category interaction.
 
 ## From readable labels to causal functions
 
@@ -40,7 +68,7 @@ Prior work establishes that attention heads can transmit representations of func
 
 A J-lens token direction is an averaged sensitivity of output to hidden activation. It is not itself proof that a word is an active thought or a function pointer. The causal target is an operation that generalizes across objects, wordings, languages and ultimately inputs without linguistic labels.
 
-Next: replicate the geometric contrast in another model family; use matched lexical controls and independent contexts; then locate heads/MLPs that mediate actual operations, and test steering and ablation against norm-matched controls on held-out tasks. Distinguish changed output wording from changed computation. No rotation, recurrence, biological equivalence or subjective experience is required to make this test worthwhile.
+Next: test broad-context lens robustness using fixed lexical controls and independent context samples. Separately, locate heads/MLPs that may mediate actual operations, and test steering and ablation against norm-matched controls on held-out tasks. Distinguish changed output wording from changed computation. No rotation, recurrence, biological equivalence or subjective experience is required to make this test worthwhile.
 
 ## How we got here — the original silent rotation experiment
 
